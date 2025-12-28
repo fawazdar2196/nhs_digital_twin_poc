@@ -1,0 +1,15 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: nhs_dt_db
+    environment:
+      POSTGRES_USER: nhs
+      POSTGRES_PASSWORD: nhs_password
+      POSTGRES_DB: nhs_dt
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
